@@ -1,0 +1,120 @@
+{
+  "info": {
+    "_postman_id": "booking-management-api",
+    "name": "Booking Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingId\": 1,\n  \"name\": \"John Doe\",\n  \"date\": \"2026-05-15\",\n  \"status\": \"Confirmed\",\n  \"email\": \"john@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"location\": \"New York\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/bookings/add",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "bookings", "add"]
+        }
+      }
+    },
+    {
+      "name": "Get All Bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/bookings/all",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "bookings", "all"]
+        }
+      }
+    },
+    {
+      "name": "Get Booking by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/bookings/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "bookings", "1"]
+        }
+      }
+    },
+    {
+      "name": "Update Booking",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingId\": 1,\n  \"name\": \"Jane Doe\",\n  \"date\": \"2026-05-20\",\n  \"status\": \"Pending\",\n  \"email\": \"jane@example.com\",\n  \"phoneNumber\": \"9876543211\",\n  \"location\": \"Los Angeles\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/bookings/update",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "bookings", "update"]
+        }
+      }
+    },
+    {
+      "name": "Delete Booking",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/bookings/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "bookings", "1"]
+        }
+      }
+    },
+    {
+      "name": "Add Booking (with null ID - should fail)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingId\": null,\n  \"name\": \"Test User\",\n  \"date\": \"2026-05-15\",\n  \"status\": \"Confirmed\",\n  \"email\": \"test@example.com\",\n  \"phoneNumber\": \"1234567890\",\n  \"location\": \"Test Location\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/bookings/add",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "bookings", "add"]
+        }
+      }
+    }
+  ]
+}
